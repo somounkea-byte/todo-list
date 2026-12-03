@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow" id="today-date">Your day at a glance</p>
+        <h1>My Tasks</h1>
+      </div>
+      <div class="avatar" aria-label="User profile">S</div>
+    </header>
+
+    <section class="summary" aria-label="Task summary">
+      <article class="summary-card summary-card-total">
+        <span class="summary-icon" aria-hidden="true">✓</span>
+        <div>
+          <strong id="total-count">0</strong>
+          <span>Total tasks</span>
+        </div>
+      </article>
+      <article class="summary-card summary-card-progress">
+        <span class="summary-icon" aria-hidden="true">◷</span>
+        <div>
+          <strong id="active-count">0</strong>
+          <span>In progress</span>
+        </div>
+      </article>
+      <article class="summary-card summary-card-done">
+        <span class="summary-icon" aria-hidden="true">★</span>
+        <div>
+          <strong id="completed-count">0</strong>
+          <span>Completed</span>
+        </div>
+      </article>
+    </section>
+ 
+    <form id="todo-form" class="todo-form">
+      <label class="sr-only" for="todo-input">New task</label>
+      <input type="text" id="todo-input" placeholder="What would you like to do?" maxlength="200" required />
+      <button type="submit" class="btn btn-primary" aria-label="Add task">
+        <span aria-hidden="true">+</span>
+        <span>Add task</span>
+      </button>
+    </form>
+   
+    <div class="task-panel">
+      <div class="panel-heading">
+        <h2>Today</h2>
+        <div class="filters" aria-label="Filter tasks">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="completed">Done</button>
+        </div>
+      </div>
+
+      <p id="status-message" class="status-message" role="status"></p>
+      <ul id="todo-list" class="todo-list"></ul>
+
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon" aria-hidden="true">✓</div>
+        <h3>All clear!</h3>
+        <p>Add a task and make today productive.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
